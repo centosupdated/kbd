@@ -1,6 +1,6 @@
 Name:           kbd
 Version:        1.15.5
-Release:        7%{?dist}
+Release:        10%{?dist}
 Summary:        Tools for configuring the console (keyboard, virtual terminals, etc.)
 
 Group:          System Environment/Base
@@ -24,6 +24,8 @@ Patch3:         kbd-1.15.3-dumpkeys-man.patch
 Patch4:         kbd-1.15.5-loadkeys-regression.patch
 # Patch5: fixes decimal separator in Swiss German keyboard layout, bz 882529
 Patch5:         kbd-1.15.5-sg-decimal-separator.patch
+# Patch6: implement PAM account and password management, backported from upstream
+Patch6:         kbd-1.15.5-vlock-more-pam.patch
 
 BuildRequires:  bison, flex, gettext, pam-devel
 Requires:       initscripts >= 5.86-1
@@ -53,6 +55,7 @@ keymaps etc. Please note that %{name}-misc is not helpful without kbd.
 %patch3 -p1 -b .dumpkeys-man
 %patch4 -p1 -b .loadkeys-regression
 %patch5 -p1 -b .sg-decimal-separator
+%patch6 -p1 -b .vlock-more-pam
 
 # 7-bit maps are obsolete; so are non-euro maps
 pushd data/keymaps/i386
@@ -134,6 +137,16 @@ install -m 644 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/pam.d/vlock
 /lib/kbd
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.15.5-10
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.15.5-9
+- Mass rebuild 2013-12-27
+
+* Thu Dec 12 2013 Vitezslav Crhonek <vcrhonek@redhat.com> - 1.15.5-8
+- Fix vlock doesn't perform PAM account management or credential reinitialization
+  Resolves: #1032140
+
 * Wed Nov 06 2013 Vitezslav Crhonek <vcrhonek@redhat.com> - 1.15.5-7
 - Add PAM config for vlock
   Resolves: #1026819
