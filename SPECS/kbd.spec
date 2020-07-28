@@ -1,6 +1,6 @@
 Name:           kbd
 Version:        2.0.4
-Release:        8%{?dist}
+Release:        10%{?dist}
 Summary:        Tools for configuring the console (keyboard, virtual terminals, etc.)
 
 Group:          System Environment/Base
@@ -178,6 +178,11 @@ gzip $RPM_BUILD_ROOT/lib/kbd/keymaps/xkb/cz.map
 
 %find_lang %{name}
 
+%check
+%ifnarch s390x
+make check
+%endif
+
 %files -f %{name}.lang
 %doc ChangeLog AUTHORS README COPYING docs/doc/kbd.FAQ*.html docs/doc/font-formats/*.html docs/doc/utf/utf* docs/doc/dvorak/*
 /bin/*
@@ -193,6 +198,13 @@ gzip $RPM_BUILD_ROOT/lib/kbd/keymaps/xkb/cz.map
 /lib/kbd/keymaps/legacy
 
 %changelog
+* Wed Jun 17 2020 Vitezslav Crhonek <vcrhonek@redhat.com> - 2.0.4-10
+- Add %%check, rebuild
+
+* Tue Jun 16 2020 Vitezslav Crhonek <vcrhonek@redhat.com> - 2.0.4-9
+- Rebuild
+  Resolves: #1844967
+
 * Mon Dec 10 2018 Vitezslav Crhonek <vcrhonek@redhat.com> - 2.0.4-8
 - Fix issues found by static analysis
   Resoloves: #1602566
