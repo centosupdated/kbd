@@ -1,6 +1,6 @@
 Name:           kbd
 Version:        1.15.5
-Release:        15%{?dist}
+Release:        16%{?dist}
 Summary:        Tools for configuring the console (keyboard, virtual terminals, etc.)
 
 Group:          System Environment/Base
@@ -39,6 +39,8 @@ Patch6:         kbd-1.15.5-vlock-more-pam.patch
 Patch7:         kbd-1.15.5-loadkeys-search-path.patch
 # Patch8: improves quality and coverage of kbd man pages and usage messages
 Patch8:         kbd-1.15.5-man-and-usage-consistency.patch
+# Patch9: fixes vlock when console or terminal is closed abruptly, bz 1486233
+Patch9:         kbd-1.15.5-vlock-stdin-closed-inf-loop.patch
 
 BuildRequires:  bison, flex, gettext, pam-devel
 BuildRequires:  console-setup, xkeyboard-config
@@ -84,6 +86,7 @@ cp -fp %{SOURCE10} .
 %patch6 -p1 -b .vlock-more-pam
 %patch7 -p1 -b .loadkeys-search-path
 %patch8 -p1 -b .man-and-usage-consistency
+%patch9 -p1 -b .vlock-stdin-closed-inf-loop
 
 # 7-bit maps are obsolete; so are non-euro maps
 pushd data/keymaps/i386
@@ -206,6 +209,10 @@ gzip $RPM_BUILD_ROOT/lib/kbd/keymaps/xkb/us.map
 /lib/kbd/keymaps/legacy
 
 %changelog
+* Tue Oct 26 2021 Vitezslav Crhonek <vcrhonek@redhat.com> - 1.15.5-16
+- Fix vlock when console or terminal is closed abruptly
+  Resolves: #1486233
+
 * Mon Aug 13 2018 Vitezslav Crhonek <vcrhonek@redhat.com> - 1.15.5-15
 - Add man page for kbdinfo, link open man page to openvt man page
   Related: #949015
